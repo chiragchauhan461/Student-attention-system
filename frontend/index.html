@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Attention Verification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AI-Based Multimodal Student Attention Verification and Selective Distraction Assessment System</h1>
+  <nav><button data-view="home" class="link">Session</button><button data-view="history" class="link">History</button></nav>
+</header>
+<main>
+  <section id="home" class="view">
+    <form id="startForm" class="panel narrow">
+      <label>Name<input id="name" required maxlength="60" autocomplete="name"></label>
+      <label>Role<select id="role"><option>Student</option><option>Teacher</option><option>Other</option></select></label>
+      <label>Lesson topic<select id="topic"></select></label>
+      <label class="check"><input type="checkbox" required> Allow camera analysis. No video is saved.</label>
+      <button class="primary"><strong>Start session</strong></button>
+    </form>
+  </section>
+
+  <section id="session" class="view" hidden>
+    <div class="grid">
+      <video id="video" autoplay muted playsinline></video>
+      <div class="panel">
+        <p id="status" aria-live="polite">Starting</p>
+        <p id="level"></p>
+        <dl>
+          <dt>Visual</dt><dd id="visual">–</dd>
+          <dt>Interaction</dt><dd id="interaction">–</dd>
+          <dt>Verification</dt><dd id="verification">–</dd>
+        </dl>
+        <p id="timer">00:00</p>
+        <button id="close" class="danger"><strong>Close session</strong></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary" class="view" hidden></section>
+
+  <section id="history" class="view" hidden>
+    <div class="table"><table>
+      <thead><tr><th>Date</th><th>Name</th><th>Topic</th><th>Time</th><th>High</th><th>Less</th><th>Distracted</th><th>Quiz</th><th>Result</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <button id="clear" class="link">Clear history</button>
+  </section>
+  <p id="error" role="alert"></p>
+</main>
+<dialog id="quiz"><h2 id="qText"></h2><div id="options"></div><p id="feedback"></p></dialog>
+<script src="app.js"></script>
+</body>
+</html>
